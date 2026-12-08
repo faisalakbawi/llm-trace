@@ -1,0 +1,53 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>llm-trace report</title>
+<style>
+body { font-family: system-ui, sans-serif; margin: 2rem; color: #222; }
+table { border-collapse: collapse; width: 100%; font-size: 0.85rem; }
+td, th { border: 1px solid #ddd; padding: 4px 8px; text-align: left; }
+.bar-row { display: flex; align-items: center; gap: 8px; margin: 2px 0; }
+.bar-label { width: 110px; font-size: 0.85rem; }
+.bar-val { font-size: 0.85rem; }
+.cards { display: flex; gap: 1rem; margin: 1rem 0; }
+.card { border: 1px solid #ddd; border-radius: 8px; padding: 0.8rem 1.2rem; }
+.card b { font-size: 1.3rem; display: block; }
+</style></head><body>
+<h1>llm-trace report</h1>
+<div class="cards">
+<div class="card"><b>72</b>calls</div>
+<div class="card"><b>$0.0707</b>total cost</div>
+<div class="card"><b>1 (1.4%)</b>errors</div>
+<div class="card"><b>10,468</b>tokens</div>
+</div>
+<h2>Cost per model</h2>
+<div class="bar-row"><span class="bar-label">mock-large</span><svg width="250" height="14"><rect width="240.0" height="14" fill="#4f81bd"/></svg><span class="bar-val">$0.0582</span></div>
+<div class="bar-row"><span class="bar-label">mock-mid</span><svg width="250" height="14"><rect width="48.4" height="14" fill="#4f81bd"/></svg><span class="bar-val">$0.0117</span></div>
+<div class="bar-row"><span class="bar-label">mock-small</span><svg width="250" height="14"><rect width="3.1" height="14" fill="#4f81bd"/></svg><span class="bar-val">$0.0007</span></div>
+<h2>p95 latency per model</h2>
+<div class="bar-row"><span class="bar-label">mock-large</span><svg width="250" height="14"><rect width="240.0" height="14" fill="#4f81bd"/></svg><span class="bar-val">11.5 ms</span></div>
+<div class="bar-row"><span class="bar-label">mock-mid</span><svg width="250" height="14"><rect width="77.5" height="14" fill="#4f81bd"/></svg><span class="bar-val">3.7 ms</span></div>
+<div class="bar-row"><span class="bar-label">mock-small</span><svg width="250" height="14"><rect width="26.1" height="14" fill="#4f81bd"/></svg><span class="bar-val">1.2 ms</span></div>
+<h2>Recent spans</h2>
+<table><tr><th>model</th><th>prompt</th><th>response</th><th>prompt tok</th><th>ms</th><th>cost</th><th>error</th></tr>
+<tr><td>mock-large</td><td>Card on file is [CARD-REDACTED], verify.</td><td>[mock-large] response to: Card on file is [CARD-REDACTED], v</td><td>98</td><td>11.2</td><td>$0.003820</td><td></td></tr>
+<tr><td>mock-large</td><td>My email is [EMAIL-REDACTED], can you confirm it?</td><td>[mock-large] response to: My email is [EMAIL-REDACTED], can </td><td>52</td><td>10.5</td><td>$0.002615</td><td></td></tr>
+<tr><td>mock-large</td><td>Classify this ticket: billing, bug, or feature.</td><td>[mock-large] response to: Classify this ticket: billing, bug</td><td>77</td><td>10.5</td><td>$0.001585</td><td></td></tr>
+<tr><td>mock-large</td><td>Reply to the customer asking about order 1042.</td><td>[mock-large] response to: Reply to the customer asking about</td><td>45</td><td>9.3</td><td>$0.003660</td><td></td></tr>
+<tr><td>mock-large</td><td>Extract the total from: invoice total EUR 42.50.</td><td>[mock-large] response to: Extract the total from: invoice to</td><td>113</td><td>11.5</td><td>$0.002200</td><td></td></tr>
+<tr><td>mock-large</td><td>Is this review positive or negative: &#x27;loved it&#x27;?</td><td>[mock-large] response to: Is this review positive or negativ</td><td>120</td><td>11.0</td><td>$0.003870</td><td></td></tr>
+<tr><td>mock-large</td><td>Translate &#x27;good morning&#x27; to Arabic.</td><td>[mock-large] response to: Translate &#x27;good morning&#x27; to Arabic</td><td>50</td><td>8.0</td><td>$0.003265</td><td></td></tr>
+<tr><td>mock-large</td><td>Summarize the refund policy in one sentence.</td><td>[mock-large] response to: Summarize the refund policy in one</td><td>108</td><td>10.5</td><td>$0.001905</td><td></td></tr>
+<tr><td>mock-large</td><td>Card on file is [CARD-REDACTED], verify.</td><td>[mock-large] response to: Card on file is [CARD-REDACTED], v</td><td>73</td><td>13.6</td><td>$0.001430</td><td></td></tr>
+<tr><td>mock-large</td><td>My email is [EMAIL-REDACTED], can you confirm it?</td><td>[mock-large] response to: My email is [EMAIL-REDACTED], can </td><td>85</td><td>9.6</td><td>$0.002645</td><td></td></tr>
+<tr><td>mock-large</td><td>Classify this ticket: billing, bug, or feature.</td><td>[mock-large] response to: Classify this ticket: billing, bug</td><td>51</td><td>7.6</td><td>$0.002610</td><td></td></tr>
+<tr><td>mock-large</td><td>Reply to the customer asking about order 1042.</td><td></td><td>-</td><td>0.0</td><td>-</td><td>RuntimeError: mock upstream 500</td></tr>
+<tr><td>mock-large</td><td>Extract the total from: invoice total EUR 42.50.</td><td>[mock-large] response to: Extract the total from: invoice to</td><td>67</td><td>6.9</td><td>$0.002525</td><td></td></tr>
+<tr><td>mock-large</td><td>Is this review positive or negative: &#x27;loved it&#x27;?</td><td>[mock-large] response to: Is this review positive or negativ</td><td>83</td><td>8.3</td><td>$0.002380</td><td></td></tr>
+<tr><td>mock-large</td><td>Translate &#x27;good morning&#x27; to Arabic.</td><td>[mock-large] response to: Translate &#x27;good morning&#x27; to Arabic</td><td>60</td><td>6.2</td><td>$0.003870</td><td></td></tr>
+<tr><td>mock-large</td><td>Summarize the refund policy in one sentence.</td><td>[mock-large] response to: Summarize the refund policy in one</td><td>115</td><td>8.4</td><td>$0.002540</td><td></td></tr>
+<tr><td>mock-large</td><td>Card on file is [CARD-REDACTED], verify.</td><td>[mock-large] response to: Card on file is [CARD-REDACTED], v</td><td>93</td><td>8.9</td><td>$0.002205</td><td></td></tr>
+<tr><td>mock-large</td><td>My email is [EMAIL-REDACTED], can you confirm it?</td><td>[mock-large] response to: My email is [EMAIL-REDACTED], can </td><td>111</td><td>6.3</td><td>$0.002205</td><td></td></tr>
+<tr><td>mock-large</td><td>Classify this ticket: billing, bug, or feature.</td><td>[mock-large] response to: Classify this ticket: billing, bug</td><td>104</td><td>7.3</td><td>$0.003730</td><td></td></tr>
+<tr><td>mock-large</td><td>Reply to the customer asking about order 1042.</td><td>[mock-large] response to: Reply to the customer asking about</td><td>51</td><td>6.3</td><td>$0.001980</td><td></td></tr>
+</table>
+<p style="color:#888;font-size:0.8rem">Generated by llm-trace. Prices illustrative; latencies measured on a mock client.</p>
+</body></html>
